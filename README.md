@@ -54,6 +54,16 @@ RandomForest после tuning/GridSearchCV: max_depth=7, min_samples_leaf=2, mi
 
 
 Conclusion:
+ Было протестировано несколько итераций моделей и отправлено несколько submission на Kaggle.
+
+Первый submission использовал LogisticRegression как baseline-модель с базовым feature engineering. Были использованы признаки: Sex, Pclass, Age, Fare, Embarked, Title, FamilySize и IsAlone. Результат на Kaggle Public Leaderboard составил 0.77033.
+
+Во второй итерации были добавлены дополнительные признаки: AgeBin, FareBin и HasCabin. Однако результат ухудшился до 0.76794, поэтому было сделано предположение, что данные признаки добавляют шум и не улучшают качество модели.
+
+В третьей итерации модель была заменена на RandomForestClassifier. Эта модель лучше работает с нелинейными зависимостями и взаимодействиями между признаками. Результат улучшился до 0.77751, что стало лучшим Kaggle score на данном этапе.
+
+После этого был выполнен GridSearchCV для подбора гиперпараметров RandomForestClassifier. Локальный cross-validation score улучшился, однако Kaggle Public Score снизился до 0.77033. Это показало, что модель переобучилась на train/cross-validation данных и стала хуже обобщаться на hidden Kaggle test set.
+
 RandomForest generalized better on the Titanic dataset and handled feature interactions more effectively.
 
 
