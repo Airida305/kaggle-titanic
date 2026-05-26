@@ -27,6 +27,14 @@ jupyter notebook
 ```
 
 ##
+Among tested models, RandomForestClassifier achieved the best Kaggle public score.
 
+Results:
+- LogisticRegression: 0.77033 (submission.csv)
+- LogisticRegression + additional engineered features: 0.76794 (submission_v3.csv)
+- RandomForestClassifier: 0.77751 (submission_rf.csv)
+
+Conclusion:
+RandomForest generalized better on the Titanic dataset and handled feature interactions more effectively.
 ##
 
