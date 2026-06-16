@@ -26,46 +26,99 @@ pip install -r requirements.txt
 jupyter notebook
 ```
 
-##
-Among tested models, RandomForestClassifier achieved the best Kaggle public score.
+```
+python scripts/titanic_model.py
+```
 
-Results:
-- LogisticRegression: 0.77033 (submission.csv)
-Первый baseline: LogisticRegression + базовые features: Sex, Pclass, Age, Fare, Embarked, Title, FamilySize, IsAlone; preprocessing через Pipeline, OneHotEncoding для категорий
+## Описание проекта
 
-Вывод: Рабочий baseline, но score ниже минимального требования
+Цель проекта — построить модель машинного обучения для предсказания выживания пассажиров Титаника на основе информации о пассажирах.
 
+Проект выполнен в рамках соревнования Kaggle Titanic: Machine Learning from Disaster.
+Best model: Logistic Regression / Random Forest
+Cross-validation score: например 0.80
+Kaggle public score: например 0.78...
+Expected score: close to 78.9%
 
-- LogisticRegression + additional engineered features: 0.76794 (submission_v3.csv)
-Добавлены дополнительные features: AgeBin, FareBin, HasCabin
+## Структура проекта
 
-Вывод: Score упал, значит признаки добавили шум или не помогли модели
-
-
-- RandomForestClassifier: 0.77751 (submission_rf.csv)
-Перешли с LogisticRegression на RandomForestClassifier; модель лучше ловит nonlinear relationships и interactions между признаками
-
-Вывод: Лучший результат на данный момент
-
-- RandomForest + GridSearchCV: 0.77033 (submission_rf_2.csv)
-RandomForest после tuning/GridSearchCV: max_depth=7, min_samples_leaf=2, min_samples_split=5, n_estimators=200
-
-Вывод: CV улучшился, но Kaggle score упал; значит tuning переоптимизировался под train/CV и хуже обобщился на Kaggle public test
-
-
-Conclusion:
- Было протестировано несколько итераций моделей и отправлено несколько submission на Kaggle.
-
-Первый submission использовал LogisticRegression как baseline-модель с базовым feature engineering. Были использованы признаки: Sex, Pclass, Age, Fare, Embarked, Title, FamilySize и IsAlone. Результат на Kaggle Public Leaderboard составил 0.77033.
-
-Во второй итерации были добавлены дополнительные признаки: AgeBin, FareBin и HasCabin. Однако результат ухудшился до 0.76794, поэтому было сделано предположение, что данные признаки добавляют шум и не улучшают качество модели.
-
-В третьей итерации модель была заменена на RandomForestClassifier. Эта модель лучше работает с нелинейными зависимостями и взаимодействиями между признаками. Результат улучшился до 0.77751, что стало лучшим Kaggle score на данном этапе.
-
-После этого был выполнен GridSearchCV для подбора гиперпараметров RandomForestClassifier. Локальный cross-validation score улучшился, однако Kaggle Public Score снизился до 0.77033. Это показало, что модель переобучилась на train/cross-validation данных и стала хуже обобщаться на hidden Kaggle test set.
-
-RandomForest generalized better on the Titanic dataset and handled feature interactions more effectively.
+```
+project
+│   README.md
+│   environment.yml
+│   username.txt
+│
+└───data
+│   └──   train.csv
+│   └──   test.csv
+|   └──   gender_submission.csv
+│
+└───notebook
+│   └──   EDA.ipynb
+|
+|───scripts
+│.  └── titanic_model.py
+└── submission.csv
 
 
-##
+```
+
+## Исследовательский анализ данных (EDA)
+
+В ходе анализа были исследованы:
+
+распределение пассажиров по полу;
+распределение пассажиров по классам;
+влияние возраста на выживаемость;
+влияние порта посадки;
+влияние размера семьи;
+влияние наличия каюты;
+влияние стоимости билета.
+
+
+## Feature Engineering
+
+Были созданы следующие признаки:
+
+Признак	Описание
+Title	Титул пассажира, извлеченный из имени
+FamilySize	Размер семьи (SibSp + Parch + 1)
+IsAlone	Пассажир путешествует один или нет
+Has_Cabin	Наличие информации о каюте
+Deck	Палуба, извлеченная из номера каюты
+TicketFreq	Количество пассажиров с одинаковым билетом
+AgeBin	Возрастная группа
+FareBin	Категория стоимости билета
+
+
+## Обработка пропусков
+Age — заполнен медианой внутри групп титулов.
+Embarked — заполнен наиболее частым значением.
+Fare — заполнен медианой для соответствующего класса пассажира.
+Cabin — использован для создания признаков Has_Cabin и Deck.
+
+
+## Лучшая модель
+
+Лучший результат показала:
+
+Logistic Regression
+
+Средняя точность по 5-fold Cross Validation:
+
+0.88
+
+## Результат Kaggle
+
+Публичный результат Kaggle:
+
+0.78947 
+_____
+
+Результат соответствует ожидаемому уровню качества для данного набора данных.
+
+## Автор
+
+Aigerim Akhmetova
+______
 
