@@ -45,7 +45,7 @@ Expected score: close to 78.9%
 ```
 project
 │   README.md
-│   environment.yml
+│   requirements.txt
 │   username.txt
 │
 └───data
@@ -58,7 +58,7 @@ project
 |
 |───scripts
 │.  └── titanic_model.py
-└── submission.csv
+└── submission_rfgs_final2.csv
 
 
 ```
@@ -100,19 +100,22 @@ Cabin — использован для создания признаков Has_
 
 ## Лучшая модель
 
-Лучший результат показала:
+Лучший результат на Kaggle показала модель Random Forest с подбором гиперпараметров через GridSearchCV.
 
-Logistic Regression
+Cross Validation Score:
+0.8417
 
-Средняя точность по 5-fold Cross Validation:
+Kaggle Public Score:
+0.79425
 
-0.88
+Expected score: 
+78.9%+
 
 ## Результат Kaggle
 
 Публичный результат Kaggle:
 
-0.78947 
+0.79425 
 _____
 
 Результат соответствует ожидаемому уровню качества для данного набора данных.
