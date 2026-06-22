@@ -1,0 +1,5 @@
+.venv/
+.ipynb_checkpoints/
+
+submission_lr_final2.csv
+submission_rf.csv
